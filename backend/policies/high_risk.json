@@ -1,0 +1,48 @@
+{
+  "name": "high-risk-policy",
+  "description": "Restrictive policy for high-risk users",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule-1",
+      "role": "user",
+      "resource": "profile",
+      "action": "read",
+      "allow": true,
+      "conditions": {
+        "risk_score_max": 100,
+        "mfa_verified": true
+      }
+    },
+    {
+      "id": "rule-2",
+      "role": "user",
+      "resource": "profile",
+      "action": "write",
+      "allow": false,
+      "reason": "High-risk users cannot modify profile"
+    },
+    {
+      "id": "rule-3",
+      "role": "user",
+      "resource": "data",
+      "action": "read",
+      "allow": false,
+      "reason": "High-risk access denied"
+    },
+    {
+      "id": "rule-4",
+      "anomaly_type": "impossible_travel",
+      "risk_score_min": 80,
+      "action": "deny",
+      "reason": "Impossible travel detected"
+    },
+    {
+      "id": "rule-5",
+      "anomaly_type": "unusual_location",
+      "risk_score_min": 60,
+      "action": "require_mfa",
+      "reason": "Access from unusual location requires MFA"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "default-user-policy",
+  "description": "Default policy for regular users",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule-1",
+      "role": "user",
+      "resource": "profile",
+      "action": "read",
+      "allow": true,
+      "conditions": {
+        "device_trusted": false,
+        "risk_score_max": 100
+      }
+    },
+    {
+      "id": "rule-2",
+      "role": "user",
+      "resource": "profile",
+      "action": "write",
+      "allow": true,
+      "conditions": {
+        "device_trusted": true,
+        "risk_score_max": 50
+      }
+    },
+    {
+      "id": "rule-3",
+      "role": "user",
+      "resource": "data",
+      "action": "read",
+      "allow": true,
+      "conditions": {
+        "mfa_verified": false,
+        "risk_score_max": 50
+      }
+    },
+    {
+      "id": "rule-4",
+      "role": "user",
+      "resource": "data",
+      "action": "write",
+      "allow": false,
+      "reason": "Users cannot modify data"
+    },
+    {
+      "id": "rule-5",
+      "role": "user",
+      "resource": "admin",
+      "action": "access",
+      "allow": false,
+      "reason": "Users cannot access admin panel"
+    }
+  ]
+}

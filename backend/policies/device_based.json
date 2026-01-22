@@ -1,0 +1,49 @@
+{
+  "name": "device-based-policy",
+  "description": "Policy based on device trust status",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule-1",
+      "condition": "device_trusted",
+      "value": true,
+      "resource": "*",
+      "action": ["read", "write"],
+      "allow": true,
+      "reason": "Trusted devices have full access"
+    },
+    {
+      "id": "rule-2",
+      "condition": "device_trusted",
+      "value": false,
+      "resource": "sensitive_data",
+      "action": "read",
+      "allow": false,
+      "reason": "Untrusted devices cannot access sensitive data"
+    },
+    {
+      "id": "rule-3",
+      "condition": "device_trusted",
+      "value": false,
+      "resource": "profile",
+      "action": "read",
+      "allow": true,
+      "reason": "Untrusted devices can read profiles"
+    },
+    {
+      "id": "rule-4",
+      "condition": "device_trusted",
+      "value": false,
+      "resource": "profile",
+      "action": "write",
+      "allow": false,
+      "reason": "Untrusted devices cannot modify profiles"
+    },
+    {
+      "id": "rule-5",
+      "condition": "device_fingerprint_change",
+      "action": "require_mfa",
+      "reason": "Device fingerprint changed, MFA required"
+    }
+  ]
+}

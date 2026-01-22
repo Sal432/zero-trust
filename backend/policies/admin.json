@@ -1,0 +1,48 @@
+{
+  "name": "admin-policy",
+  "description": "Unrestricted policy for administrators",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule-1",
+      "role": "admin",
+      "resource": "*",
+      "action": "*",
+      "allow": true,
+      "conditions": {
+        "mfa_verified": true,
+        "risk_score_max": 100
+      }
+    },
+    {
+      "id": "rule-2",
+      "role": "admin",
+      "resource": "admin",
+      "action": ["read", "write", "delete"],
+      "allow": true,
+      "conditions": {
+        "mfa_verified": true
+      }
+    },
+    {
+      "id": "rule-3",
+      "role": "admin",
+      "resource": "policies",
+      "action": ["read", "write", "delete"],
+      "allow": true,
+      "conditions": {
+        "mfa_verified": true
+      }
+    },
+    {
+      "id": "rule-4",
+      "role": "admin",
+      "resource": "audit",
+      "action": "read",
+      "allow": true,
+      "conditions": {
+        "mfa_verified": true
+      }
+    }
+  ]
+}
